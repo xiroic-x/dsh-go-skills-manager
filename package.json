@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-skills-manager",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "dsh-go 技能管理器：hub + 软链/复制分发，全局开关与按工作区固定，内置精简 skills-manager CLI",
   "license": "MIT",
   "private": false,
@@ -10,6 +10,7 @@
     "lib/",
     "cli/dist/",
     "cli/skills/",
+    "cli/package.json",
     "cli/gc.sh",
     "cordis.patch.yml",
     "README.md",
@@ -29,20 +30,35 @@
   },
   "dshGo": {
     "v": 1,
-    "title": { "zh": "技能管理", "en": "Skills" },
+    "title": {
+      "zh": "技能管理",
+      "en": "Skills"
+    },
     "icon": "skill",
     "contributes": {
       "panels": [
         {
           "id": "manager",
-          "title": { "zh": "技能管理", "en": "Skills" },
+          "title": {
+            "zh": "技能管理",
+            "en": "Skills"
+          },
           "icon": "skill",
-          "placement": ["session.tab", "features", "plugin"]
+          "placement": [
+            "session.tab",
+            "features",
+            "plugin"
+          ]
         }
       ]
     }
   },
-  "keywords": ["dsh-go", "skills", "skill-manager", "plugin"],
+  "keywords": [
+    "dsh-go",
+    "skills",
+    "skill-manager",
+    "plugin"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/xiroic-x/dsh-go-skills-manager.git"
