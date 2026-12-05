@@ -6,6 +6,37 @@ A skills manager for dsh-go (the DSH mobile app), adapted and trimmed from the o
 
 The plugin is submitted to the [dsh-go-market](https://github.com/ccch1mneyyy/dsh-go-market) catalog. It works out of the box: **toggle skills globally, pin them to a single workspace, update and run health checks right from the panel**, or just ask the agent in chat ("install a skill", "update my skills") and the bundled skills-manager skill takes over.
 
+## Install
+
+Pick any of the three:
+
+**Option 1 — plugin market (recommended):** search `dsh-go-skills-manager` in the dsh-go app's plugin market and install. The market pins exact versions and carries integrity info.
+
+**Option 2 — CLI via npm:**
+
+```sh
+dsh plugin --profile web add dsh-go-skills-manager
+```
+
+Pin a version:
+
+```sh
+dsh plugin --profile web add dsh-go-skills-manager@1.0.5
+```
+
+**Option 3 — install from source (no npm):**
+
+```sh
+git clone https://github.com/xiroic-x/dsh-go-skills-manager.git
+cd dsh-go-skills-manager
+npm install --omit=dev
+dsh plugin --profile web add .
+```
+
+npm page: <https://www.npmjs.com/package/dsh-go-skills-manager> — issues: <https://github.com/xiroic-x/dsh-go-skills-manager/issues>.
+
+After installing, **restart the engine once** (the "Engine" page in the app) for the panel to appear; find it under "All features" / the conversation "Plugins" tab → "Skills".
+
 ## How it works
 
 ```
@@ -24,6 +55,10 @@ The plugin is submitted to the [dsh-go-market](https://github.com/ccch1mneyyy/ds
 
 - "All features" / the conversation "Plugins" tab / the plugin's own entry → "Skills manager"
 - Tap a skill row = global on/off; multi-select to pin to the current workspace; "Doctor" and "Update all"
+
+## GitHub proxy (optional)
+
+If git access to GitHub is slow or blocked, enter an acceleration proxy in the "Proxy" box at the bottom of the panel — any prefix-style proxy such as `https://your-proxy.example` (compatible with common CF-GitHub-Proxy / ghproxy implementations). Install/update rewrites to `<proxy>/https://github.com/...`; submit empty to go direct again. The setting is stored in the hub (`~/.skills-manager/.skills/gh-proxy.txt`), only affects github.com URLs, and the `SKILLS_GH_PROXY` env var works from a terminal too.
 
 ## CLI (bundled, usable from a terminal)
 

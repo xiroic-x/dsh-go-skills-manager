@@ -3,10 +3,11 @@
 # 保证「越用越干净」：日志/备份/缓存都有硬上限，不会随使用无限增长。
 STAMP=/var/cache/skills-manager-gc.stamp
 NOW=$(date +%s)
-[ -f "$STAMP" ] || : > "$STAMP"
+mkdir -p /var/cache 2>/dev/null
+# 节流：stamp 记录「上次实际清理」时间。不存在视为 0（首次必跑），
+# 成功清理后才 touch —— 避免先建 stamp 再比较导致首次永远被自锁。
 M=$(stat -c %Y "$STAMP" 2>/dev/null || echo 0)
 [ $((NOW - M)) -lt 86400 ] && exit 0
-touch "$STAMP" 2>/dev/null
 
 HUB="${SKILL_HOME:-$HOME/.skills-manager}"
 SEC=$((7 * 86400))
@@ -25,10 +26,17 @@ trim_log() { # $1=路径 $2=字节上限
   T=$(mktemp)
   tail -n 200 "$1" > "$T" && cat "$T" > "$1" && rm -f "$T"
 }
-trim_log "$HUB/.skills/activity.jsonl" 262144      # 256KiB
-trim_log "$HUB/.skills/distributions.jsonl" 262144
-trim_log "$HUB/.skills/detection-log.jsonl" 131072 # 128KiB
-[ -f "$HUB/.skills/detection-log" ] && trim_log "$HUB/.skills/detection-log" 131072
+# 上游写 .skills/distributions.jsonl（distribute-service），
+# 旧版/活动目录还可能写 .skills/activity/ 下的同名文件，两处都覆盖
+for BASE in "$HUB/.skills" "$HUB/.skills/activity"; do
+  [ -d "$BASE" ] || continue
+  trim_log "$BASE/activity.jsonl" 262144          # 256KiB
+  trim_log "$BASE/distributions.jsonl" 262144     # 256KiB
+  trim_log "$BASE/detection-log.jsonl" 131072     # 128KiB
+  trim_log "$BASE/detection-log" 131072
+done
+# 清理跑完才记节流戳
+touch "$STAMP" 2>/dev/null
 
 # 3) V8 编译缓存：超 4MiB 清空重建（下次调用自动回填）
 CC=/var/cache/skills-manager-compile

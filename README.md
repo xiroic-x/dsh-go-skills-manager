@@ -6,6 +6,37 @@ dsh-go（DSH 手机 App）的技能管理器：基于开源 [skills-manager](htt
 
 插件已提交到 [dsh-go-market](https://github.com/ccch1mneyyy/dsh-go-market) 插件市场，装好即用：**面板里点按完成技能的全局开关、按工作区固定、更新与体检**，也可以在对话里说「装个技能」「更新技能」交给 skills-manager 技能处理。
 
+## 安装
+
+三种方式任选其一：
+
+**方式一：插件市场（推荐）** —— 在 dsh-go App 的「插件市场」搜索 `dsh-go-skills-manager`，点安装。市场锁定精确版本，自动带完整性信息。
+
+**方式二：命令行安装（npm）**
+
+```sh
+dsh plugin --profile web add dsh-go-skills-manager
+```
+
+指定版本：
+
+```sh
+dsh plugin --profile web add dsh-go-skills-manager@1.0.5
+```
+
+**方式三：从源码安装（不经过 npm）**
+
+```sh
+git clone https://github.com/xiroic-x/dsh-go-skills-manager.git
+cd dsh-go-skills-manager
+npm install --omit=dev
+dsh plugin --profile web add .
+```
+
+npm 仓库地址：<https://www.npmjs.com/package/dsh-go-skills-manager>，issues：<https://github.com/xiroic-x/dsh-go-skills-manager/issues>。
+
+安装后**重启一次引擎**（App「引擎」页），面板才生效；入口在「全部功能」/ 对话详情「插件」页签 →「技能管理」。
+
 ## 工作方式
 
 ```
@@ -24,6 +55,10 @@ dsh-go（DSH 手机 App）的技能管理器：基于开源 [skills-manager](htt
 
 - 「全部功能」/ 对话详情「插件」页签 / 插件入口 →「技能管理」
 - 技能行点按 = 全局开/关；多选固定到当前工作区；「体检」「全部更新」
+
+## GitHub 代理（可选）
+
+git 直连 GitHub 慢或不可达时，可在面板底部「代理」输入框填一个加速代理（形如 `https://your-proxy.example` 的前缀拼接型，兼容 CF-GitHub-Proxy / ghproxy 等常见实现），安装/更新会自动改写为 `<代理>/https://github.com/...`；留空提交即恢复直连。配置存 hub（`~/.skills-manager/.skills/gh-proxy.txt`），只影响 github.com 地址，也可在终端直接用环境变量 `SKILLS_GH_PROXY`。
 
 ## 命令行（内置 CLI，可在终端直接用）
 

@@ -20,12 +20,27 @@ export class GitCli implements GitPort {
   clone(repoUrl: string, destination: string, options: GitCloneOptions = {}): void {
     const deadline = this.clock() + this.cloneTimeoutMs();
     const depth = options.depth ?? SHALLOW_DEPTH;
-    if (options.ref && this.isBareCommitRef(repoUrl, options.ref, deadline)) {
-      this.fetchShallowCommit(repoUrl, destination, options.ref, depth, deadline);
+    const proxied = this.viaProxy(repoUrl);
+    if (options.ref && this.isBareCommitRef(proxied, options.ref, deadline)) {
+      this.fetchShallowCommit(proxied, destination, options.ref, depth, deadline);
       return;
     }
-    const args = ['clone', `--depth=${depth}`, ...(options.ref ? ['--branch', options.ref] : []), repoUrl, destination];
+    const args = ['clone', `--depth=${depth}`, ...(options.ref ? ['--branch', options.ref] : []), proxied, destination];
     this.runTransport('git', args, deadline);
+  }
+
+  /**
+   * GitHub 代理改写（用户可选）：SKILLS_GH_PROXY 指向形如
+   * `https://proxy.example` 的 GitHub 加速代理（CF-GitHub-Proxy /
+   * ghproxy 等「前缀拼接」型），`https://github.com/o/r` 变为
+   * `${proxy}/https://github.com/o/r`。非 github.com 的 URL 原样放行。
+   */
+  private viaProxy(repoUrl: string): string {
+    const proxy = (this.env.SKILLS_GH_PROXY ?? '').trim().replace(/\/+$/, '');
+    if (!proxy || !/^https?:\/\//i.test(proxy)) return repoUrl;
+    if (!/^https?:\/\/(www\.)?github\.com\//i.test(repoUrl)) return repoUrl;
+    if (repoUrl.startsWith(`${proxy}/`)) return repoUrl;
+    return `${proxy}/${repoUrl}`;
   }
 
   /** A bare commit SHA cannot go through `--branch` — but a 7-39 hex string may
