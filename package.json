@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-skills-manager",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "dsh-go 技能管理器：hub + 软链/复制分发，全局开关与按工作区固定，内置精简 skills-manager CLI",
   "license": "MIT",
   "private": false,
